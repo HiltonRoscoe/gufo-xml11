@@ -1,0 +1,27 @@
+@prefix xml11: <https://hiltonroscoe.com/ns/gufo/xml11#> .
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# The only module that states markup:alignsWith.
+# T2. Not an import of https://hiltonroscoe.com/ns/gufo/xml# and not a subclass.
+# This owner axiom is false: Fifth Edition Char excludes NEL and the C0
+# controls and admits U+007F–U+0084 and U+0086–U+009F as literal characters.
+# The cited Fourth Edition name list is not this edition's name production.
+# NameStartChar and NameChar match the Fifth Edition productions; that match
+# is not a subclass.
+
+<https://hiltonroscoe.com/ns/gufo/xml11#alignment-xml1> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xml11#documents> ,
+                <http://purl.org/nemo/gufo#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-XML 1.1 alignment to XML 1.0"@en ;
+    rdfs:comment "Related, different identity. markup:alignsWith does not copy axioms and is not rdfs:subClassOf. The spine does not import the XML 1.0 ontology."@en .
+
+xml1:Document a owl:NamedIndividual .
+xml1:Element a owl:NamedIndividual .
+
+xml11:Document markup:alignsWith xml1:Document .
+xml11:Element markup:alignsWith xml1:Element .

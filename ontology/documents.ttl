@@ -1,0 +1,223 @@
+@prefix xml11: <https://hiltonroscoe.com/ns/gufo/xml11#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Reference row, before any axiom.
+# XML 1.0 is T2. A.1 cites XML 1.0 (Fourth Edition). The latest-version
+# link does not select an edition. https://hiltonroscoe.com/ns/gufo/xml#
+# models XML 1.0 Fifth Edition, 26 November 2008. Citation, not an import
+# and not a subclass. The citation-record module writes both edition strings.
+# markup:alignsWith is stated only in ontology/alignment-xml1.ttl.
+# This owner axiom is false of an XML 1.1 document: Fifth Edition Char is
+# tab, line feed, carriage return, and the scalar values from U+0020 upward
+# outside the surrogate blocks, so it excludes NEL (U+0085) and the C0
+# controls, and it admits U+007F through U+0084 and U+0086 through U+009F
+# as literal characters. XML 1.1 Char includes U+0001 through U+D7FF, treats
+# NEL as a line ending, and admits those controls only as character references.
+# The cited Fourth Edition name list is a closed list. NameStartChar and
+# NameChar in this Second Edition are the productions later printed in the
+# Fifth Edition; that match does not make every Fifth Edition document axiom
+# true. The document class below is not a subclass of
+# https://hiltonroscoe.com/ns/gufo/xml#Document.
+#
+# gUFO, particular then stereotype, for each class in this module:
+#   Xml11Recommendation — object, then SubKind (of markup:Recommendation).
+#   Xml11Language — abstract individual, then AbstractIndividualType.
+#   Document — object, then Kind (functional complex, not gufo:Object).
+#   Element — object, then Kind (functional complex).
+#   RootElement — object, then SubKind.
+#   ElementType — types, then Type. No endurant stereotype.
+#   Character — abstract individual, then AbstractIndividualType.
+#   RestrictedChar — abstract individual, then AbstractIndividualType.
+#   NelCharacter — abstract individual, then AbstractIndividualType.
+#   CharacterRules — abstract individual, then AbstractIndividualType.
+#   Xml11CharacterRules — abstract individual, then AbstractIndividualType.
+#   Xml10FifthEditionCharacterRules — abstract individual, then AbstractIndividualType.
+#   NameRules — abstract individual, then AbstractIndividualType.
+#   NameCharacter — abstract individual, then AbstractIndividualType.
+#   LineBreakNormalization — event, then EventType.
+#     The normalization is an event. A processor is not that event.
+
+<https://hiltonroscoe.com/ns/gufo/xml11#documents> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-XML 1.1 documents"@en ;
+    rdfs:comment "Document, element, character, name, and line-break classes for XML 1.1 (Second Edition), 16 August 2006. The spine imports gUFO and markup only. This module does not import https://hiltonroscoe.com/ns/gufo/xml#."@en .
+
+skos:definition a owl:AnnotationProperty .
+cov:clauseNumber a owl:AnnotationProperty .
+
+# ---------------------------------------------------------------------------
+# Publication and language. Particular, then stereotype, in the comment above.
+# ---------------------------------------------------------------------------
+
+xml11:Xml11Recommendation a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf markup:Recommendation ;
+    rdfs:label "XML 1.1 recommendation"@en ;
+    skos:definition "The W3C Recommendation that states XML 1.1. The Second Edition of 16 August 2006 is the tracked edition. The First Edition of 4 February 2004 is an earlier edition, cited and not modeled here."@en ;
+    rdfs:comment "Object, then SubKind. Not a second publication kind. The publication is not the formal language."@en .
+
+xml11:Xml11Language a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ;
+    rdfs:label "XML 1.1 language"@en ;
+    skos:definition "The formal language this recommendation defines: its productions and well-formedness constraints. A different rule-set, including XML 1.0, is a different language."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Not a document and not a kind of object."@en .
+
+# ---------------------------------------------------------------------------
+# Document and element. Clause 2.1.
+# ---------------------------------------------------------------------------
+
+xml11:hasDocumentElement a owl:ObjectProperty ;
+    rdfs:label "has document element"@en ;
+    skos:definition "Relates a document to its single root element."@en ;
+    rdfs:domain xml11:Document ;
+    rdfs:range xml11:RootElement ;
+    cov:clauseNumber "2.1" .
+
+xml11:hasElementType a owl:ObjectProperty ;
+    rdfs:label "has element type"@en ;
+    skos:definition "Relates an element to the one element type named by its tags."@en ;
+    rdfs:domain xml11:Element ;
+    rdfs:range xml11:ElementType ;
+    cov:clauseNumber "2.1" .
+
+xml11:hasCharacterRules a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "has character rules"@en ;
+    skos:definition "Relates a document to the one character-rule set its characters obey."@en ;
+    rdfs:domain xml11:Document ;
+    rdfs:range xml11:CharacterRules ;
+    cov:clauseNumber "2.2" .
+
+xml11:Document a owl:Class , owl:NamedIndividual , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xml11:hasDocumentElement ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xml11:RootElement
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xml11:hasCharacterRules ;
+        owl:hasValue xml11:xml11CharacterRules
+    ] ;
+    rdfs:label "document"@en ;
+    skos:definition "A textual object that matches the document production, meets every well-formedness constraint of XML 1.1, and whose referenced parsed entities are well-formed. It has one root element. It obeys the XML 1.1 character rules, including NEL as a character and as a line ending."@en ;
+    cov:clauseNumber "2.1" ;
+    rdfs:comment "Object, then Kind, under functional complex. Not a subclass of https://hiltonroscoe.com/ns/gufo/xml#Document. The cited Fourth Edition name list differs. NEL and the control-character rules differ from Fifth Edition Char. Alignment is not subclass."@en .
+
+xml11:Element a owl:Class , owl:NamedIndividual , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xml11:hasElementType ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xml11:ElementType
+    ] ;
+    rdfs:label "element"@en ;
+    skos:definition "A node of the logical tree, delimited by a start-tag and an end-tag or by an empty-element tag, and classified by exactly one element type. Tags are not omitted."@en ;
+    cov:clauseNumber "2.1" ;
+    rdfs:comment "Object, then Kind, under functional complex. Element content is subject to the same character rules as the document, so this class is not a subclass of an XML 1.0 element."@en .
+
+xml11:RootElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xml11:Element ;
+    rdfs:label "root element"@en ;
+    skos:definition "The one element of a document that is not in the content of any other element."@en ;
+    cov:clauseNumber "2.1" ;
+    rdfs:comment "Object, then SubKind. The parent kind is Element."@en .
+
+xml11:ElementType a owl:Class , owl:NamedIndividual , gufo:Type ;
+    gufo:categorizes xml11:Element ;
+    rdfs:label "element type"@en ;
+    skos:definition "A type of elements that share a name. A specific element type is an instance of this class. The type is not the element that spells a name."@en ;
+    cov:clauseNumber "2.1" ;
+    rdfs:comment "Types, then Type. No endurant stereotype. Not a relator and not the element."@en .
+
+# ---------------------------------------------------------------------------
+# Characters. Clause 2.2. NEL and controls. ISO/IEC 10646 is not enumerated.
+# ---------------------------------------------------------------------------
+
+xml11:Character a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "character"@en ;
+    skos:definition "An atomic unit of text in an XML 1.1 parsed entity. The legal scalar values are U+0001 through U+D7FF, U+E000 through U+FFFD, and U+10000 through U+10FFFF. Token name Char. The code-point chart is ISO/IEC 10646, which has no local text, so this class is not an enumeration of code points."@en ;
+    cov:clauseNumber "2.2" ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType."@en .
+
+xml11:RestrictedChar a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xml11:Character ;
+    rdfs:label "restricted character"@en ;
+    skos:definition "A character that an XML 1.1 document may contain only as a character reference: U+0001 through U+0008, U+000B, U+000C, U+000E through U+001F, U+007F through U+0084, and U+0086 through U+009F. Token name RestrictedChar. Fifth Edition Char excludes the C0 controls in this set and admits U+007F through U+0084 and U+0086 through U+009F as literal characters."@en ;
+    cov:clauseNumber "2.2" ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. The literal-versus-reference rule is the control-character difference."@en .
+
+xml11:NelCharacter a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xml11:Character ;
+    owl:disjointWith xml11:RestrictedChar ;
+    rdfs:label "NEL character"@en ;
+    skos:definition "The character U+0085 (NEL). It is in Char, it is not a restricted character, and clause 2.11 normalizes it as a line ending. Fifth Edition Char does not include it."@en ;
+    cov:clauseNumber "2.2" ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Disjoint with the restricted controls."@en .
+
+xml11:CharacterRules a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "character rules"@en ;
+    skos:definition "A rule-set that decides which characters a document may contain and which of those may appear only as character references."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Not a document."@en .
+
+xml11:Xml11CharacterRules a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xml11:CharacterRules ;
+    owl:disjointWith xml11:Xml10FifthEditionCharacterRules ;
+    rdfs:label "XML 1.1 character rules"@en ;
+    skos:definition "The character rules of XML 1.1 Second Edition. NEL is included. Restricted controls appear only as character references."@en ;
+    cov:clauseNumber "2.2" ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Disjoint with the Fifth Edition character rules."@en .
+
+xml11:Xml10FifthEditionCharacterRules a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xml11:CharacterRules ;
+    rdfs:label "XML 1.0 Fifth Edition character rules"@en ;
+    skos:definition "The character rules of the modeled XML 1.0 Fifth Edition, stated here because that ontology is not imported. Char there excludes NEL and the C0 controls, and it allows U+007F through U+0084 and U+0086 through U+009F as literal characters. This class is not the XML 1.0 document class."@en ;
+    cov:clauseNumber "2.2" ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. A local statement of the owner axiom that is false of an XML 1.1 document. Not a class of https://hiltonroscoe.com/ns/gufo/xml#."@en .
+
+xml11:admitsInChar a owl:ObjectProperty ;
+    rdfs:label "admits in Char"@en ;
+    skos:definition "Relates a character-rule set to a character that set counts as a legal character."@en ;
+    rdfs:domain xml11:CharacterRules ;
+    rdfs:range xml11:Character ;
+    cov:clauseNumber "2.2" .
+
+# ---------------------------------------------------------------------------
+# Names. Clause 2.3. The cited Fourth Edition list differs. The Fifth Edition
+# productions match this edition and are not asserted to differ.
+# ---------------------------------------------------------------------------
+
+xml11:NameRules a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "name rules"@en ;
+    skos:definition "A rule-set for which characters may start a name and which characters may continue one. The code-point list is not an OWL enumeration; ISO/IEC 10646 has no local text."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType."@en .
+
+xml11:NameCharacter a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xml11:Character ;
+    rdfs:label "name character"@en ;
+    skos:definition "A character that may occur in a Name under XML 1.1. The first character of a name is a name-start character, and every other character is a name character. Token names NameStartChar and NameChar. Those two productions are the same productions later printed in XML 1.0 Fifth Edition. They are not the closed name list of the cited Fourth Edition."@en ;
+    cov:clauseNumber "2.3" ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. The Fourth Edition difference is why the document is not a subclass. The Fifth Edition name productions are not a false axiom."@en .
+
+# ---------------------------------------------------------------------------
+# End of line. Clause 2.11. The normalization is an event.
+# ---------------------------------------------------------------------------
+
+xml11:LineBreakNormalization a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "line-break normalization"@en ;
+    skos:definition "An event in which line breaks in an external parsed entity, including the document entity, are normalized to U+000A before parsing. The breaks include the two-character sequence U+000D U+000A, the sequence U+000D U+0085, a lone U+0085 (NEL), a lone U+2028, and a U+000D that is not followed by U+000A or U+0085."@en ;
+    cov:clauseNumber "2.11" ;
+    rdfs:comment "Event, then EventType. The processor that performs the normalization is not this event. Using NEL inside the XML declaration is a fatal error and is not a second class of document."@en .

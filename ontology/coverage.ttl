@@ -1,0 +1,33 @@
+@prefix xml11: <https://hiltonroscoe.com/ns/gufo/xml11#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xml11#coverage> a owl:Ontology ;
+    dc:title "gUFO-XML 1.1 clause coverage"@en ;
+    rdfs:comment "One registry entry per manifest leaf. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+
+xml11:Coverage-2_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xml11#Document> ;
+    rdfs:label "2.1 coverage"@en .
+
+xml11:Coverage-2_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xml11#Character> ;
+    rdfs:label "2.2 coverage"@en .
+
+xml11:Coverage-2_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xml11#NameCharacter> ;
+    rdfs:label "2.3 coverage"@en .
+
+xml11:Coverage-2_11 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.11" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xml11#LineBreakNormalization> ;
+    rdfs:label "2.11 coverage"@en .

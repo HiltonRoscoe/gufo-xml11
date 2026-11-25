@@ -1,0 +1,37 @@
+@prefix xml11: <https://hiltonroscoe.com/ns/gufo/xml11#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xml11#> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> , <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-XML 1.1 spine"@en ;
+    rdfs:comment """
+        Phase 1 spine of XML 1.1 (Second Edition), 16 August 2006.
+        gUFO and markup are imported. No other ontology is imported.
+        No domain class is declared in this file.
+        Reference decision, before any class. Normative reference A.1 names
+        XML 1.0 (Fourth Edition). The undated latest-version link does not
+        select an edition. https://hiltonroscoe.com/ns/gufo/xml# models
+        XML 1.0 Fifth Edition, 26 November 2008. That row is T2: a citation
+        record in ontology/references.ttl, markup:alignsWith in
+        ontology/alignment-xml1.ttl, no owl:imports of that ontology, and
+        no subclass. https://hiltonroscoe.com/ns/gufo/xml11#Document is not
+        a subclass of https://hiltonroscoe.com/ns/gufo/xml#Document.
+        The cited Fourth Edition name list is not this edition's name
+        production. NEL and the control-character rules differ from Fifth
+        Edition Char. The queue edge is markup only.
+        Publication, formal language, constraint, violation, amends, and alignsWith
+        stay in https://hiltonroscoe.com/ns/gufo/markup#.
+        xml11:specQuote is declared for local fidelity checks and must stay unused.
+        Clause numbers use https://hiltonroscoe.com/ns/gufo/coverage#clauseNumber, declared below.
+    """@en .
+
+xml11:specQuote a owl:AnnotationProperty ;
+    rdfs:label "specification quotation"@en ;
+    rdfs:comment "Local fidelity annotation. Committed files contain zero triples of this property."@en .
+
+# Shared coverage vocabulary. Declared here so this module is OWL 2 DL.
+# This module does not import https://hiltonroscoe.com/ns/gufo/coverage#.
+cov:clauseNumber a owl:AnnotationProperty .
