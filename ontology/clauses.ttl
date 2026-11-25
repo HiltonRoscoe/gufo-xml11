@@ -1,0 +1,53 @@
+@prefix xml11: <https://hiltonroscoe.com/ns/gufo/xml11#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xml11#clauses> a owl:Ontology ;
+    dc:title "gUFO-XML 1.1 clause manifest"@en ;
+    rdfs:comment "Leaves encoded in this claim. Numbers and headings only. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology. Later productions are not leaves yet."@en .
+
+xml11:Clause-2 a cov:Clause ;
+    cov:clauseNumber "2" ;
+    cov:clauseTitle "Documents"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "2 Documents"@en .
+
+xml11:Clause-2_1 a cov:Clause ;
+    cov:parentClause xml11:Clause-2 ;
+    cov:clauseNumber "2.1" ;
+    cov:clauseTitle "Well-Formed XML Documents"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.1 Well-Formed XML Documents"@en .
+
+xml11:Clause-2_2 a cov:Clause ;
+    cov:parentClause xml11:Clause-2 ;
+    cov:clauseNumber "2.2" ;
+    cov:clauseTitle "Characters"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.2 Characters"@en .
+
+xml11:Clause-2_3 a cov:Clause ;
+    cov:parentClause xml11:Clause-2 ;
+    cov:clauseNumber "2.3" ;
+    cov:clauseTitle "Common Syntactic Constructs"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.3 Common Syntactic Constructs"@en .
+
+xml11:Clause-2_11 a cov:Clause ;
+    cov:parentClause xml11:Clause-2 ;
+    cov:clauseNumber "2.11" ;
+    cov:clauseTitle "End-of-Line Handling"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.11 End-of-Line Handling"@en .

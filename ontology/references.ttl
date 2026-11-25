@@ -1,0 +1,75 @@
+@prefix xml11: <https://hiltonroscoe.com/ns/gufo/xml11#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Citation-record module. Imports the citation vocabulary. Does not import
+# https://hiltonroscoe.com/ns/gufo/xml#. A reasoned spine does not import
+# this vocabulary. Bookkeeping stays out of the domain T-box except as the
+# gate loads this file for the edition check.
+
+<https://hiltonroscoe.com/ns/gufo/xml11#references> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/citation#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ,
+                <http://purl.org/nemo/gufo#> ;
+    dc:title "gUFO-XML 1.1 citation records"@en ;
+    rdfs:comment "Edition strings for documents incorporated by reference. No classes of those documents are declared here. The citation properties are declared in this file so the unioned ontology is OWL 2 DL. The import names the shared vocabulary."@en .
+
+cit:citedEdition a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:range xsd:string .
+cit:modeledEdition a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:range xsd:string .
+cit:modeledBy a owl:ObjectProperty .
+
+# T2. Cited edition is the bibliographic entry in A.1. Modeled edition is
+# the edition string of https://hiltonroscoe.com/ns/gufo/xml#. They differ.
+# The ontology IRI is an individual here. This module does not import it.
+<https://hiltonroscoe.com/ns/gufo/xml#> a owl:NamedIndividual .
+
+xml11:xml10 a markup:Recommendation , markup:ReferencedPublication ;
+    rdfs:label "XML 1.0"@en ;
+    cit:citedEdition "XML 1.0 (Fourth Edition)" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xml#> .
+
+<https://hiltonroscoe.com/ns/gufo/xml#> cit:modeledEdition "XML 1.0 Fifth Edition, 26 November 2008" .
+
+# T4. Earlier edition of this recommendation. Not tracks. Not a second language.
+xml11:xml11FirstEdition a markup:Recommendation , markup:ReferencedPublication ;
+    rdfs:label "XML 1.1 (First Edition)"@en ;
+    cit:citedEdition "XML 1.1, 4 February 2004" ;
+    rdfs:comment "Family member, not the tracked edition. This ontology models the Second Edition of 16 August 2006 and does not point modeledBy at itself for that earlier edition."@en .
+
+# T4. No ontology. The entry says the standard is updated from time to time.
+xml11:unicode40 a markup:ReferencedPublication ;
+    rdfs:label "The Unicode Standard, Version 4.0"@en ;
+    cit:citedEdition "Unicode 4.0, 2003, as updated from time to time" ;
+    rdfs:comment "No local text of the character database. Not an import."@en .
+
+# T4. BLOCKED_SOURCE. No local text. Character-code charts are not enumerated.
+xml11:iso10646 a markup:ReferencedPublication ;
+    rdfs:label "ISO/IEC 10646"@en ;
+    cit:citedEdition "ISO/IEC 10646-1:2000 and ISO/IEC 10646-2:2001, as amended, replaced, or expanded" ;
+    rdfs:comment "No local text. BLOCKED_SOURCE. The character classes in the documents module are not an OWL enumeration of this code chart."@en .
+
+xml11:rfc2119 a markup:ReferencedPublication ;
+    rdfs:label "IETF RFC 2119"@en ;
+    cit:citedEdition "RFC 2119, 1997" ;
+    rdfs:comment "Requirement words. No ontology. Pinned as references/rfc2119.txt."@en .
+
+xml11:rfc3066 a markup:ReferencedPublication ;
+    rdfs:label "IETF RFC 3066"@en ;
+    cit:citedEdition "RFC 3066, 2001" ;
+    rdfs:comment "Language tags cited by clause 2.12. Not BCP 47. No import of a language-tag ontology. No second language-tag class."@en .
+
+xml11:rfc3986 a markup:ReferencedPublication ;
+    rdfs:label "IETF RFC 3986"@en ;
+    cit:citedEdition "RFC 3986, 2005" ;
+    rdfs:comment "URI syntax cited by this recommendation. gufo-rfc3986-uri is not a queue edge of this ontology. No import. No second URI class."@en .
+
+xml11:ianaCharsets a markup:ReferencedPublication ;
+    rdfs:label "IANA character sets"@en ;
+    cit:citedEdition "IANA Official Names for Character Sets" ;
+    rdfs:comment "Registry named in A.1. No ontology. Not pinned; the registry is not a dated edition."@en .

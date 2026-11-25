@@ -1,0 +1,71 @@
+@prefix xml11: <https://hiltonroscoe.com/ns/gufo/xml11#> .
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Document questions. A negative is inconsistency or disjoint.
+# An expected count of 0 is not used.
+<https://hiltonroscoe.com/ns/gufo/xml11#documents-cq> a owl:Ontology ;
+    dc:title "gUFO-XML 1.1 document competency questions"@en ;
+    rdfs:comment "Positive entailments for the document and the alignment. The negative is the forbidden subclass, which makes the sample document obey both character-rule sets."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xml11#cq-sample-document> a cq:Question ;
+    cq:id "sample-document" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xml11: <https://hiltonroscoe.com/ns/gufo/xml11#>
+        ASK { xml11:sampleDocument a xml11:Document }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xml11#cq-document-aligns> a cq:Question ;
+    cq:id "document-aligns" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xml11: <https://hiltonroscoe.com/ns/gufo/xml11#>
+        PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { xml11:Document markup:alignsWith xml1:Document }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xml11#cq-nel-admitted> a cq:Question ;
+    cq:id "nel-admitted" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xml11: <https://hiltonroscoe.com/ns/gufo/xml11#>
+        ASK { xml11:xml11CharacterRules xml11:admitsInChar xml11:nel }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xml11#cq-character-rules-disjoint> a cq:Question ;
+    cq:id "character-rules-disjoint" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xml11:Xml11CharacterRules ;
+    cq:right xml11:Xml10FifthEditionCharacterRules .
+
+<https://hiltonroscoe.com/ns/gufo/xml11#cq-forbidden-subclass> a cq:Question ;
+    cq:id "forbidden-subclass" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix xml11: <https://hiltonroscoe.com/ns/gufo/xml11#> .
+        @prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+        <https://hiltonroscoe.com/ns/gufo/xml11#forbidden-subclass-probe> a owl:Ontology .
+        xml1:Document a owl:Class .
+        xml11:Document rdfs:subClassOf xml1:Document .
+        xml1:Document rdfs:subClassOf [
+            a owl:Restriction ;
+            owl:onProperty xml11:hasCharacterRules ;
+            owl:hasValue xml11:fifthEditionCharacterRules
+        ] .
+        """ .

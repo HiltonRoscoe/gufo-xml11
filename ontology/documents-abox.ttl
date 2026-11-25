@@ -1,0 +1,52 @@
+@prefix xml11: <https://hiltonroscoe.com/ns/gufo/xml11#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xml11#documents-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xml11#documents> ,
+                <http://purl.org/nemo/gufo#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-XML 1.1 document examples"@en ;
+    rdfs:comment "One recommendation, one language, one document, and the two character-rule individuals. No XML 1.0 import."@en .
+
+xml11:secondEdition a xml11:Xml11Recommendation , markup:HostSpecification ;
+    rdfs:label "XML 1.1 (Second Edition), 16 August 2006"@en ;
+    markup:defines xml11:xml11Language .
+
+xml11:xml11Language a xml11:Xml11Language ;
+    rdfs:label "XML 1.1 language"@en .
+
+xml11:nel a xml11:NelCharacter ;
+    rdfs:label "U+0085 NEL"@en .
+
+xml11:xml11CharacterRules a xml11:Xml11CharacterRules ;
+    rdfs:label "XML 1.1 character rules"@en ;
+    xml11:admitsInChar xml11:nel ;
+    owl:differentFrom xml11:fifthEditionCharacterRules .
+
+xml11:fifthEditionCharacterRules a xml11:Xml10FifthEditionCharacterRules ;
+    rdfs:label "XML 1.0 Fifth Edition character rules"@en .
+
+xml11:xml11NameRules a xml11:NameRules ;
+    rdfs:label "XML 1.1 name rules"@en ;
+    owl:differentFrom xml11:fourthEditionNameRules .
+
+xml11:fourthEditionNameRules a xml11:NameRules ;
+    rdfs:label "XML 1.0 Fourth Edition name rules"@en ;
+    rdfs:comment "The closed name list of the cited Fourth Edition. Not the Fifth Edition productions, which match NameStartChar and NameChar of this Second Edition."@en .
+
+xml11:sampleElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , xml11:ElementType ;
+    rdfs:subClassOf xml11:Element ;
+    rdfs:label "sample element type"@en ;
+    rdfs:comment "Object, then SubKind. A specific element type is an instance of the powertype and a subclass of element."@en .
+
+xml11:sampleRoot a xml11:RootElement ;
+    rdfs:label "sample root element"@en ;
+    xml11:hasElementType xml11:sampleElementType .
+
+xml11:sampleDocument a xml11:Document ;
+    rdfs:label "sample XML 1.1 document"@en ;
+    xml11:hasDocumentElement xml11:sampleRoot .
