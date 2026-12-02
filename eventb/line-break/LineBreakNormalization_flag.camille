@@ -1,0 +1,34 @@
+machine LineBreakNormalization_flag /* Superposition. phase is retained. normalized records that the document entity's line breaks have been rewritten. The gluing invariant is phase = ready exactly when normalized is TRUE. */
+
+refines LineBreakNormalization
+
+sees Xml11LineBreak
+
+variables
+  phase /* Retained from LineBreakNormalization. */
+  normalized /* The document entity's line breaks have been rewritten. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_normalized normalized∈BOOL
+  @glue phase=ready⇔normalized=TRUE /* Gluing invariant. Ready is exactly a completed normalization. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ raw
+  @init_normalized normalized ≔ FALSE
+  end
+
+  event normalize /* Rewrite the document entity's line breaks and record that it is ready. Refines normalize. */
+  refines normalize
+  any document
+  where
+  @grd_phase phase=raw
+  @grd_document document∈Document
+  then
+  @act_phase phase ≔ ready
+  @act_normalized normalized ≔ TRUE
+  end
+
+end

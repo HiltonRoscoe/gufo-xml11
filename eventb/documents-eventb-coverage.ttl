@@ -1,0 +1,132 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xml11: <https://hiltonroscoe.com/ns/gufo/xml11#> .
+
+# Passages of clauses 2.1, 2.2, 2.3, and 2.11 that are not the two machines.
+# The closure document is https://hiltonroscoe.com/ns/gufo/xml11#documents.
+# This registry does not import that document.
+
+<https://hiltonroscoe.com/ns/gufo/xml11#documents-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "XML 1.1 document-clause Event-B coverage"@en ;
+    rdfs:comment "Classification, shape, undetermined, and not-imported passages of the four document leaves."@en .
+
+xml11:EventB-2_1-document a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml11:Document ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml11#Document; class: Classification; claim: subclass http://purl.org/nemo/gufo#FunctionalComplex. Clause 2.1 defines a well-formed document as a textual object that matches the document production and meets the well-formedness constraints. That definition has no before and no after."@en ;
+    rdfs:label "2.1 document Event-B coverage"@en .
+
+xml11:EventB-2_1-root a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml11:Document ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml11#Document; class: Classification; claim: cardinality https://hiltonroscoe.com/ns/gufo/xml11#hasDocumentElement. Clause 2.1 says a document has exactly one root element. The cardinality has no before and no after."@en ;
+    rdfs:label "2.1 root Event-B coverage"@en .
+
+xml11:EventB-2_1-nest a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml11:Element ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml11#Element; class: Shape; claim: order https://hiltonroscoe.com/ns/gufo/xml11#Element. Clause 2.1 says the elements of a document nest, each non-root element in the content of its parent. The elements are present together. The shape is not a phase."@en ;
+    rdfs:label "2.1 nesting Event-B coverage"@en .
+
+xml11:EventB-2_1-type a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml11:Element ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml11#Element; class: Classification; claim: cardinality https://hiltonroscoe.com/ns/gufo/xml11#hasElementType. The documents module gives an element one element type. That cardinality has no before and no after. The type is not the element."@en ;
+    rdfs:label "2.1 element type Event-B coverage"@en .
+
+xml11:EventB-2_1-powertype a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml11:ElementType ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml11#ElementType; class: Classification; claim: subclass http://purl.org/nemo/gufo#Type. An element type categorizes elements. The type stays a type. There is no before and no after."@en ;
+    rdfs:label "2.1 element-type class Event-B coverage"@en .
+
+xml11:EventB-2_1-entity a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.1" ;
+    ebcov:clauseNumber "2.2" ;
+    ebcov:clauseNumber "2.3" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xml#. Clause 2.1 requires each referenced parsed entity to be well-formed. Clause 2.2 says a parsed entity contains text. Clause 2.3 advises against an entity whose literal is a single less-than, because a reference to it is a well-formedness error. A parsed entity is not a class in the documents closure, and neither is that error. https://hiltonroscoe.com/ns/gufo/xml# is not imported, so neither is a carrier."@en ;
+    rdfs:label "parsed entity Event-B coverage"@en .
+
+xml11:EventB-2_2-character a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2" ;
+    ebcov:clauseNumber "2.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml11:Character ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml11#Character; class: Classification; claim: subclass http://purl.org/nemo/gufo#AbstractIndividual. Clause 2.2 defines Char as the legal scalar values, requires a processor to accept every character in that range, and discourages compatibility characters and a list of controls. Clause 2.3 counts space, carriage return, line feed, and tab as whitespace. A character reference is the only way a carriage return matches that whitespace production after the line-break translation. The class is not an enumeration of code points. There is no before and no after."@en ;
+    rdfs:label "2.2 character Event-B coverage"@en .
+
+xml11:EventB-2_2-restricted a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml11:RestrictedChar ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml11#RestrictedChar; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/xml11#Character. Clause 2.2 admits a restricted character only as a character reference, and the document production of clause 2.1 excludes a literal restricted character. That constraint has no before and no after."@en ;
+    rdfs:label "2.2 restricted character Event-B coverage"@en .
+
+xml11:EventB-2_2-nel a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml11:NelCharacter ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml11#NelCharacter; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/xml11#RestrictedChar. Clause 2.2 includes NEL in Char and excludes it from the restricted controls. The disjointness has no before and no after."@en ;
+    rdfs:label "2.2 NEL Event-B coverage"@en .
+
+xml11:EventB-2_2-rules a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml11:Document ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml11#Document; class: Classification; claim: functional https://hiltonroscoe.com/ns/gufo/xml11#hasCharacterRules. A document has one character-rule set, and that set is the XML 1.1 rules. The functional link stays in OWL. The value is part of the document, not a result that appears when normalization occurs."@en ;
+    rdfs:label "2.2 character rules Event-B coverage"@en .
+
+xml11:EventB-2_2-rules-disjoint a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml11:Xml11CharacterRules ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml11#Xml11CharacterRules; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/xml11#Xml10FifthEditionCharacterRules. The XML 1.1 character rules and the Fifth Edition character rules are disjoint. That disjointness has no before and no after."@en ;
+    rdfs:label "2.2 character-rule disjointness Event-B coverage"@en .
+
+xml11:EventB-2_2-encoding a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 2.2 says the bit-pattern encoding of a character may vary from entity to entity, and it requires UTF-8 and UTF-16. The documents closure has no encoding class. Unicode and the IANA charset registry are citations with no ontology."@en ;
+    rdfs:label "2.2 encoding Event-B coverage"@en .
+
+xml11:EventB-2_3-name a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml11:NameCharacter ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml11#NameCharacter; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/xml11#Character. Clause 2.3 defines a name character, requires a colon to be accepted as one, and encourages names that are words. The code-point list is not an OWL enumeration. The namespaces recommendation cited beside the colon is not an import. There is no before and no after."@en ;
+    rdfs:label "2.3 name character Event-B coverage"@en .
+
+xml11:EventB-2_3-order a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml11:NameCharacter ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml11#NameCharacter; class: Shape; claim: order https://hiltonroscoe.com/ns/gufo/xml11#NameCharacter. Clause 2.3 puts a name-start character first and name characters after it, and it spells name tokens as those characters. The characters of one name are present together. The shape is not a phase."@en ;
+    rdfs:label "2.3 name order Event-B coverage"@en .
+
+xml11:EventB-2_3-reserved a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml11:NameCharacter ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml11#NameCharacter; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/xml11#NameCharacter. Clause 2.3 reserves names that begin with the letters xml. The reservation has no before and no after."@en ;
+    rdfs:label "2.3 reserved names Event-B coverage"@en .
+
+xml11:EventB-2_3-literal a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: none; class: Shape; claim: order. Clause 2.3 spells entity values, attribute values, and the two literal forms as quoted strings. The parts are present together. The shape is not a phase. A literal is not a class in the documents closure. carrier: none."@en ;
+    rdfs:label "2.3 literal Event-B coverage"@en .
+
+xml11:EventB-2_11-entity a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.11" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xml11#LineBreakNormalization; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xml#. Clause 2.11 normalizes every external parsed entity, including the document entity, before parsing. An external parsed entity other than the document is not a class in the documents closure, and neither is a processor or a parse. https://hiltonroscoe.com/ns/gufo/xml# is not imported, so none of those is a carrier. The document entity is the line-break machine. That machine has no proceed event."@en ;
+    rdfs:label "2.11 external entity Event-B coverage"@en .

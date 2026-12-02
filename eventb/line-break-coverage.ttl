@@ -1,0 +1,75 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xml11: <https://hiltonroscoe.com/ns/gufo/xml11#> .
+
+# Sentences of clause 2.11 whose carrier is the document entity.
+# Not part of the reasoned ontology. The documents module does not import
+# this document or the vocabulary.
+
+<https://hiltonroscoe.com/ns/gufo/xml11#line-break-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "XML 1.1 document line-break Event-B coverage"@en ;
+    rdfs:comment "The document-entity normalization of clause 2.11. The development is eventb/line-break/."@en .
+
+xml11:EventB-lb-document a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.11" ;
+    ebcov:status "context" ;
+    ebcov:subject xml11:Document ;
+    ebcov:rodinComponent "Xml11LineBreak.buc" ;
+    ebcov:rodinElement "Document" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xml11#LineBreakNormalization; carrier: https://hiltonroscoe.com/ns/gufo/xml11#Document; class: Transition; claim: phase = raw / phase = ready. Carrier set of the document entity whose line breaks are normalized. The document kind stays in the documents module."@en ;
+    rdfs:label "2.11 document Event-B coverage"@en .
+
+xml11:EventB-lb-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.11" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "Xml11LineBreak.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xml11#LineBreakNormalization; carrier: none; class: Transition; claim: phase = raw / phase = ready. Enumerated machine state raw and ready. carrier: none. Not a gUFO class and not a second enumeration of an OWL one."@en ;
+    rdfs:label "2.11 phase Event-B coverage"@en .
+
+xml11:EventB-lb-normalize a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.11" ;
+    ebcov:status "machine" ;
+    ebcov:subject xml11:Document ;
+    ebcov:rodinComponent "LineBreakNormalization.bum" ;
+    ebcov:rodinElement "normalize" ;
+    ebcov:guard "phase=raw" ;
+    ebcov:guard "document∈Document" ;
+    ebcov:action "phase ≔ ready" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xml11#LineBreakNormalization; carrier: https://hiltonroscoe.com/ns/gufo/xml11#Document; class: Transition; claim: phase = raw / phase = ready. Clause 2.11 normalizes line breaks of the document entity on input. The document individual stays distinct from the event."@en ;
+    rdfs:label "2.11 normalize Event-B coverage"@en .
+
+xml11:EventB-lb-normalize-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.11" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml11:Document ;
+    ebcov:rodinComponent "LineBreakNormalization_flag.bum" ;
+    ebcov:rodinElement "normalize" ;
+    ebcov:refines "normalize" ;
+    ebcov:guard "phase=raw" ;
+    ebcov:guard "document∈Document" ;
+    ebcov:action "phase ≔ ready" ;
+    ebcov:action "normalized ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xml11#LineBreakNormalization; carrier: https://hiltonroscoe.com/ns/gufo/xml11#Document; class: Transition; claim: phase = raw / phase = ready. The concrete normalization records that the document entity has been rewritten. The flag is not a second document class."@en ;
+    rdfs:label "2.11 normalize refinement Event-B coverage"@en .
+
+xml11:EventB-lb-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.11" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml11:Document ;
+    ebcov:rodinComponent "LineBreakNormalization_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xml11#LineBreakNormalization; carrier: https://hiltonroscoe.com/ns/gufo/xml11#Document; class: Transition; claim: phase = raw / phase = ready. phase = ready exactly when normalized is TRUE. phase is retained, so the equality is a gluing invariant."@en ;
+    rdfs:label "2.11 gluing invariant"@en .
+
+xml11:EventB-lb-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.11" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml11:Document ;
+    ebcov:rodinComponent "LineBreakNormalization_flag.bum" ;
+    ebcov:rodinElement "normalized" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xml11#LineBreakNormalization; carrier: https://hiltonroscoe.com/ns/gufo/xml11#Document; class: Transition; claim: phase = raw / phase = ready. The flag is this machine's view of a completed document-entity normalization. It is not hasCharacterRules and not a second class."@en ;
+    rdfs:label "2.11 normalized flag Event-B coverage"@en .
