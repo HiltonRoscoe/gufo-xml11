@@ -1,0 +1,17 @@
+context Xml11LineBreakForm /* Shallow context for the clause 2.11 line-break forms. Break is machine state. Its constants are not character individuals and not an OWL enumeration. The documents module does not import this file. */
+
+sets
+  Break /* A line-break form before or after normalization. Not a gUFO class. */
+
+constants
+  crLf
+  crNel
+  nelForm
+  lineSep
+  bareCr
+  lineFeed
+
+axioms
+  @forms partition(Break,{crLf},{crNel},{nelForm},{lineSep},{bareCr},{lineFeed}) /* The five source forms and the single line-feed result. */
+
+end

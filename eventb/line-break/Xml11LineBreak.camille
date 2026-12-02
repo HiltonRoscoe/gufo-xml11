@@ -1,0 +1,14 @@
+context Xml11LineBreak /* Shallow context for clause 2.11. Document is the document entity. Phase is machine state and is not a gUFO class. The documents module does not import this file. */
+
+sets
+  Document /* Individuals of xml11:Document. The kind stays in the documents module. */
+  Phase /* Normalization phase of that document. Not an OWL class. */
+
+constants
+  raw
+  ready
+
+axioms
+  @phases partition(Phase,{raw},{ready}) /* The document entity is either not yet normalized or already normalized. */
+
+end

@@ -1,0 +1,70 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xml11: <https://hiltonroscoe.com/ns/gufo/xml11#> .
+
+# The clause 2.11 translation of one line-break form to a line feed.
+# Clause 2.3 restates the carriage-return half of the same sentence.
+# Not part of the reasoned ontology.
+
+<https://hiltonroscoe.com/ns/gufo/xml11#line-break-form-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "XML 1.1 line-break form Event-B coverage"@en ;
+    rdfs:comment "The five source forms of clause 2.11 become one line feed. The development is eventb/line-break-form/."@en .
+
+xml11:EventB-lf-break a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.11" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "Xml11LineBreakForm.buc" ;
+    ebcov:rodinElement "Break" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xml11#LineBreakNormalization; carrier: none; class: Transition; claim: source form / lineFeed. Enumerated machine state of the five source forms and the line feed. carrier: none. Not a gUFO class and not a second enumeration of Character, NelCharacter, or RestrictedChar."@en ;
+    rdfs:label "2.11 break-form Event-B coverage"@en .
+
+xml11:EventB-lf-normalize a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.11" ;
+    ebcov:clauseNumber "2.3" ;
+    ebcov:status "machine" ;
+    ebcov:subject xml11:Character ;
+    ebcov:rodinComponent "LineBreakForm.bum" ;
+    ebcov:rodinElement "normalize" ;
+    ebcov:guard "form∈{crLf,crNel,nelForm,lineSep,bareCr}" ;
+    ebcov:guard "inDeclaration∈BOOL" ;
+    ebcov:guard "form∈{crNel,nelForm,lineSep}⇒inDeclaration=FALSE" ;
+    ebcov:action "form ≔ lineFeed" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xml11#LineBreakNormalization; carrier: https://hiltonroscoe.com/ns/gufo/xml11#Character; class: Transition; claim: source form outside a declaration for NEL and line separator / lineFeed. Clause 2.11 translates the five source forms to one line feed. Clause 2.3 restates that a literal carriage return is removed or replaced by that translation before other processing. Using U+0085 or U+2028 inside an XML declaration or a text declaration is a fatal error, so a form that contains either character disables this event. The fatal-error situation is not the subject. The character individual stays distinct from the event."@en ;
+    rdfs:label "2.11 form normalize Event-B coverage"@en .
+
+xml11:EventB-lf-normalize-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.11" ;
+    ebcov:clauseNumber "2.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml11:Character ;
+    ebcov:rodinComponent "LineBreakForm_flag.bum" ;
+    ebcov:rodinElement "normalize" ;
+    ebcov:refines "normalize" ;
+    ebcov:guard "form∈{crLf,crNel,nelForm,lineSep,bareCr}" ;
+    ebcov:guard "inDeclaration∈BOOL" ;
+    ebcov:guard "form∈{crNel,nelForm,lineSep}⇒inDeclaration=FALSE" ;
+    ebcov:action "form ≔ lineFeed" ;
+    ebcov:action "rewritten ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xml11#LineBreakNormalization; carrier: https://hiltonroscoe.com/ns/gufo/xml11#Character; class: Transition; claim: source form outside a declaration for NEL and line separator / lineFeed. The concrete translation records that the source form is now a line feed. The flag is not a second character class."@en ;
+    rdfs:label "2.11 form normalize refinement Event-B coverage"@en .
+
+xml11:EventB-lf-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.11" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml11:Character ;
+    ebcov:rodinComponent "LineBreakForm_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xml11#LineBreakNormalization; carrier: https://hiltonroscoe.com/ns/gufo/xml11#Character; class: Transition; claim: source form outside a declaration for NEL and line separator / lineFeed. form = lineFeed exactly when rewritten is TRUE. form is retained, so the equality is a gluing invariant."@en ;
+    rdfs:label "2.11 form gluing invariant"@en .
+
+xml11:EventB-lf-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.11" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml11:Character ;
+    ebcov:rodinComponent "LineBreakForm_flag.bum" ;
+    ebcov:rodinElement "rewritten" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xml11#LineBreakNormalization; carrier: https://hiltonroscoe.com/ns/gufo/xml11#Character; class: Transition; claim: source form outside a declaration for NEL and line separator / lineFeed. The flag is this machine's view of a completed form translation. It is not NelCharacter and not RestrictedChar."@en ;
+    rdfs:label "2.11 rewritten flag Event-B coverage"@en .

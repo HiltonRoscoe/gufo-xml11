@@ -42,10 +42,16 @@ ontology/extracted-manifest.txt  re-extraction of references/
 ontology/provisions.tsv        requirement rows from that extraction
 cq/                            competency-question catalogs the gate executes
 docs/clause-map.md             clause to phase map
+eventb/                        Camille text and the Event-B coverage registry
 tests are under src/test/java
 skills/ontology-inconsistency-triage/
+skills/eventb-spec-reading/
 ci/gate.ps1
 ```
+
+## Event-B
+
+Clause 2.11 is the transition. `eventb/line-break/` normalizes the document entity. `eventb/line-break-form/` translates each source form to a line feed, and it does not translate a form that contains NEL or the line separator from inside a declaration. The closure is `https://hiltonroscoe.com/ns/gufo/xml11#documents`, which imports gUFO and markup. A parsed entity other than the document, a processor, and a parse are not classes of that closure. `https://hiltonroscoe.com/ns/gufo/xml#` is not imported, and gufo-markup has no Event-B model. The registry does not import the documents module. Rodin saves are not committed.
 
 The spine declares no domain class. Modules of this specification import gUFO and markup, and the alignment and example modules import the documents module. They do not import the spine IRI, because the gate unions these files into that ontology. Do not add classes to another specification's namespace.
 

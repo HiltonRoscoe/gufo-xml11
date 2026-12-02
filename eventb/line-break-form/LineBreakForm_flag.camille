@@ -1,0 +1,35 @@
+machine LineBreakForm_flag /* Superposition. form is retained. rewritten records that the source form has become a line feed. The gluing invariant is form = lineFeed exactly when rewritten is TRUE. A form that contains NEL or the line separator is not translated from inside a declaration. */
+
+refines LineBreakForm
+
+sees Xml11LineBreakForm
+
+variables
+  form /* Retained from LineBreakForm. */
+  rewritten /* The source form has been translated to a line feed. Not a new character class. */
+
+invariants
+  @typing_form form∈Break
+  @typing_rewritten rewritten∈BOOL
+  @glue form=lineFeed⇔rewritten=TRUE /* Gluing invariant. A line feed is exactly a completed translation. */
+
+events
+  event INITIALISATION
+  then
+  @init_form form:∈{crLf,crNel,nelForm,lineSep,bareCr}
+  @init_rewritten rewritten ≔ FALSE
+  end
+
+  event normalize /* Translate the source form and record the line feed. Refines normalize. */
+  refines normalize
+  any inDeclaration
+  where
+  @grd_src form∈{crLf,crNel,nelForm,lineSep,bareCr}
+  @grd_decl inDeclaration∈BOOL
+  @grd_outside form∈{crNel,nelForm,lineSep}⇒inDeclaration=FALSE
+  then
+  @act_form form ≔ lineFeed
+  @act_rewritten rewritten ≔ TRUE
+  end
+
+end
