@@ -1,0 +1,27 @@
+machine LineBreakForm /* Abstract machine for clause 2.11. Each listed source form becomes a line feed. A form that contains NEL or the line separator is not translated from inside a declaration. */
+
+sees Xml11LineBreakForm
+
+variables
+  form /* The line-break form being translated. */
+
+invariants
+  @typing_form form∈Break
+
+events
+  event INITIALISATION
+  then
+  @init_form form:∈{crLf,crNel,nelForm,lineSep,bareCr}
+  end
+
+  event normalize /* Translate one source form to a line feed. Clauses 2.11 and 2.3. */
+  any inDeclaration
+  where
+  @grd_src form∈{crLf,crNel,nelForm,lineSep,bareCr}
+  @grd_decl inDeclaration∈BOOL
+  @grd_outside form∈{crNel,nelForm,lineSep}⇒inDeclaration=FALSE
+  then
+  @act_form form ≔ lineFeed
+  end
+
+end

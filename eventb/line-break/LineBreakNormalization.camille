@@ -1,0 +1,26 @@
+machine LineBreakNormalization /* Abstract machine for clause 2.11. normalize rewrites the document entity's line breaks on input. Parsing is not an event of this machine. */
+
+sees Xml11LineBreak
+
+variables
+  phase /* Current normalization phase of the document entity. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ raw
+  end
+
+  event normalize /* Line breaks of the document entity become a line feed. Clause 2.11. */
+  any document
+  where
+  @grd_phase phase=raw
+  @grd_document document∈Document
+  then
+  @act_phase phase ≔ ready
+  end
+
+end
