@@ -1,0 +1,8 @@
+{
+  "title": "gufo-xml11",
+  "modules": {
+    "foundational": "foundational.ttl",
+    "alignment-xml1": "alignment-xml1.ttl",
+    "documents": "documents.ttl"
+  }
+}
